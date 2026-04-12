@@ -33,7 +33,7 @@ namespace Fleet_Manager
                 Console.ReadLine();
 
                 Menu menu = new Menu(vehicles, jobs, routes);
-                menu.Run();
+                menu.Run(); //Initiates Main Menu 
             }
             else
             {

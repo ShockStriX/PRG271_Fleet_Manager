@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Fleet_Manager
 {
-    internal class JobException : Exception
+    internal class JobException : Exception //Custom Exception Handling when working with the Jobs objects
     {
         public int JobID { get; }
 

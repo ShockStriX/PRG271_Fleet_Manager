@@ -100,7 +100,7 @@ namespace Fleet_Manager
             this.age = calculateAgeOfCar();
         }
 
-        public abstract string GenerateReport();
+        public abstract string GenerateReport(); //Abstraction
 
     }
 
