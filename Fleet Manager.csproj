@@ -48,11 +48,14 @@
     <Compile Include="IManageable.cs" />
     <Compile Include="IReportable.cs" />
     <Compile Include="Job.cs" />
+    <Compile Include="JobException.cs" />
+    <Compile Include="JobManager.cs" />
     <Compile Include="login.cs" />
     <Compile Include="Menu.cs" />
     <Compile Include="MonitoringService.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="RouteManager.cs" />
     <Compile Include="Routes.cs" />
     <Compile Include="Van.cs" />
     <Compile Include="Vehicle.cs" />

@@ -87,7 +87,7 @@ namespace Fleet_Manager
                 case "1": v = new Bakkie(id, mileage, jobID, year, brand, model, plate); break;
                 case "2": v = new Van(id, mileage, jobID, year, brand, model, plate); break;
                 case "3": v = new Workhorse(id, mileage, jobID, year, brand, model, plate); break;
-                default: throw new VehicleException("Invalid vehicle type selected", id); break;
+                default: throw new VehicleException("Invalid vehicle type selected", id);
             }
 
             if (jobID != 0)

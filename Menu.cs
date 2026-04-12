@@ -12,6 +12,8 @@ namespace Fleet_Manager
         private List<Job> _jobs;
         private List<Routes> _routes;
         private VehicleManager _vehicleManager;
+        private JobManager _jobManager;
+        private RouteManager _routeManager;
         private MonitoringService _monitor;
 
         public Menu(List<Vehicle> vehicles, List<Job> jobs, List<Routes> routes)
@@ -20,6 +22,8 @@ namespace Fleet_Manager
             _jobs = jobs;
             _routes = routes;
             _vehicleManager = new VehicleManager();
+            _jobManager = new JobManager();
+            _routeManager = new RouteManager();
             _monitor = new MonitoringService(_vehicles);
 
             //Subscribes to VehicleManager events
@@ -50,6 +54,8 @@ namespace Fleet_Manager
                     case "5": ViewJobs(); break;
                     case "6": ViewRoutes(); break;
                     case "7": FleetSummary(); break;
+                    case "8": ViewRoutes(); break;
+                    case "9": FleetSummary(); break;
                     case "0":
                         _monitor.Stop();
                         Console.WriteLine("Shutting down RoadLink. Goodbye.");
@@ -74,13 +80,19 @@ namespace Fleet_Manager
             Console.WriteLine("╔══════════════════════════════════╗");
             Console.WriteLine("║      RoadLink Fleet Manager      ║");
             Console.WriteLine("╠══════════════════════════════════╣");
+            Console.WriteLine("║  --- Vehicle Management ---      ║");
             Console.WriteLine("║  1. View All Vehicles            ║");
             Console.WriteLine("║  2. Add Vehicle                  ║");
             Console.WriteLine("║  3. Remove Vehicle               ║");
             Console.WriteLine("║  4. Update Vehicle Mileage       ║");
+            Console.WriteLine("║  --- Job Management ---          ║");
             Console.WriteLine("║  5. View Jobs                    ║");
-            Console.WriteLine("║  6. View Routes                  ║");
-            Console.WriteLine("║  7. Fleet Summary Report         ║");
+            Console.WriteLine("║  6. Add Job                      ║");
+            Console.WriteLine("║  7. Remove Job                   ║");
+            Console.WriteLine("║  --- Route Management ---        ║");
+            Console.WriteLine("║  8. View Routes                  ║");
+            Console.WriteLine("║  --- Reports ---                 ║");
+            Console.WriteLine("║  9. Fleet Summary Report         ║");
             Console.WriteLine("║  0. Exit                         ║");
             Console.WriteLine("╚══════════════════════════════════╝");
             Console.Write("Select option: ");
@@ -151,6 +163,28 @@ namespace Fleet_Manager
             foreach (var j in _jobs)
                 Console.WriteLine($"Job ID: {j._jobID} | Route ID: {j._currentRoute}");
             Console.WriteLine($"Total: {_jobs.Count} job(s)");
+        }
+
+        private void AddJob()
+        {
+            try
+            {
+                Job j = _jobManager.BuildJob(_routes);
+                _jobManager.Add(j, _jobs);
+            }
+            catch (JobException ex) { Console.WriteLine($"[ERROR] {ex.Message}"); }
+            catch (FormatException) { Console.WriteLine("[ERROR] Invalid input. Please enter numbers where required."); }
+        }
+        private void RemoveJob()
+        {
+            Console.Write("Enter Job ID to remove: ");
+            try
+            {
+                int id = int.Parse(Console.ReadLine());
+                _jobManager.Remove(id, _jobs);
+            }
+            catch (JobException ex) { Console.WriteLine($"[ERROR] {ex.Message}"); }
+            catch (FormatException) { Console.WriteLine("[ERROR] Please enter a valid number."); }
         }
 
         private void ViewRoutes()
