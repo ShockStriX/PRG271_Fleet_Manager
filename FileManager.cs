@@ -10,9 +10,14 @@ namespace Fleet_Manager
 {
     internal class FileManager
     {
-        public static async Task<List<Vehicle>> loadVehicles()
+        public static event EventHandler OnVehiclesLoaded;
+        public static event EventHandler OnJobsLoaded;
+        public static event EventHandler OnRoutesLoaded;
+
+        public static async Task<List<Vehicle>> loadVehicles(List<Job> jobs, List<Routes> routes)
         {
             List<Vehicle> vehicles = new List<Vehicle>();
+            Random rng = new Random();
             try
             {
                 StreamReader srVehicles = new StreamReader(@".\Vehicles.txt");
@@ -69,6 +74,27 @@ namespace Fleet_Manager
                             continue;
                     }
 
+                    Job job = jobs.FirstOrDefault(j => j._jobID == v._currentJob); //Selects a random location from the current Route on the Job that the vehicle is assigned to
+                    if (job != null)
+                    {
+                        Routes route = routes.FirstOrDefault(r => r._routeID == job._currentRoute);
+                        if (route != null)
+                        {
+                            List<string> vehicleLocations = new[] { route._loc1, route._loc2, route._loc3, route._loc4, route._loc5 }
+                                .Where(loc => !string.IsNullOrEmpty(loc))
+                                .ToList();
+                            v._currentLocation = vehicleLocations[rng.Next(vehicleLocations.Count)];
+                        }
+                        else
+                        {
+                            v._currentLocation = "Unknown";
+                        }
+                    }
+                    else
+                    {
+                        v._currentLocation = "Unknown";
+                    }
+
                     vehicles.Add(v);
                     line = await srVehicles.ReadLineAsync();
                 }
@@ -82,7 +108,7 @@ namespace Fleet_Manager
             }
             finally
             {
-                Console.WriteLine("Vehicles loaded successfully!");
+                OnVehiclesLoaded?.Invoke(null, EventArgs.Empty); //Loaded Vehicles.txt successfully //Events
             }
             return vehicles;
         }
@@ -120,7 +146,7 @@ namespace Fleet_Manager
             }
             finally
             {
-                Console.WriteLine("Jobs loaded successfully!");
+                OnJobsLoaded?.Invoke(null, EventArgs.Empty); //Loaded Jobs.txt successfully
             }
             return jobs;
         }
@@ -133,7 +159,7 @@ namespace Fleet_Manager
             {
                 StreamReader srRoutes = new StreamReader(@".\Routes.txt");
 
-                srRoutes.ReadLine();
+                await srRoutes.ReadLineAsync();
 
                 string line = await srRoutes.ReadLineAsync();
 
@@ -164,7 +190,7 @@ namespace Fleet_Manager
             }
             finally
             {
-                Console.WriteLine("Routes loaded successfully!");
+                OnRoutesLoaded?.Invoke(null, EventArgs.Empty); //Loaded Routes.txt successfully
             }
             return routes;
         }

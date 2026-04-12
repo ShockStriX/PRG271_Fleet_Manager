@@ -45,13 +45,20 @@
   <ItemGroup>
     <Compile Include="Bakkie.cs" />
     <Compile Include="FileManager.cs" />
+    <Compile Include="IManageable.cs" />
+    <Compile Include="IReportable.cs" />
     <Compile Include="Job.cs" />
     <Compile Include="login.cs" />
+    <Compile Include="Menu.cs" />
+    <Compile Include="MonitoringService.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Routes.cs" />
     <Compile Include="Van.cs" />
     <Compile Include="Vehicle.cs" />
+    <Compile Include="VehicleException.cs" />
+    <Compile Include="VehicleManager.cs" />
+    <Compile Include="VehicleSubclasses.cs" />
     <Compile Include="Workhorse.cs" />
   </ItemGroup>
   <ItemGroup>
