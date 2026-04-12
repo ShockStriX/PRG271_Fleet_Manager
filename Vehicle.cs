@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Fleet_Manager
 {
-    internal class Vehicle //Parent class for all vehicles
+    internal abstract class Vehicle: IReportable //Parent class for all vehicles
     {
         int vehicleID;
         int mileage;
@@ -18,6 +18,7 @@ namespace Fleet_Manager
         string model;
         string licensePlate;
         int age;
+        string currentLocation;
 
         public int _vehicleID
         {
@@ -72,6 +73,12 @@ namespace Fleet_Manager
             get { return age; }
             set { age = value; }
         }
+
+        public string _currentLocation
+        {
+            get { return currentLocation; }
+            set { currentLocation = value; }
+        }
         protected int calculateAgeOfCar()
         {
             int currentYear = DateTime.Now.Year;
@@ -92,6 +99,9 @@ namespace Fleet_Manager
             this.licensePlate = _licensePlate;
             this.age = calculateAgeOfCar();
         }
+
+        public abstract string GenerateReport();
+
     }
 
 }
