@@ -38,9 +38,10 @@ namespace Fleet_Manager
 
         private void Monitor() //Background task. This runs on a seperate thread that is independent of what the user is doing
         {
+            Thread.Sleep(500);
             while (_running)
             {
-                Thread.Sleep(300000); //Fires alerts every 5 minutes
+                Thread.Sleep(200000); //Fires alerts every 3.33 minutes
 
                 lock (_lock)
                 {

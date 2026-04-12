@@ -40,8 +40,10 @@ namespace Fleet_Manager
         public void Run()
         {
             bool running = true;
+
             while (running)
             {
+                //Console.sleep(500);  --FIX
                 PrintHeader();
                 string choice = Console.ReadLine()?.Trim();
 
