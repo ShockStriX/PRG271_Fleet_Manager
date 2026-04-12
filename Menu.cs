@@ -52,8 +52,8 @@ namespace Fleet_Manager
                     case "3": RemoveVehicle(); break;
                     case "4": UpdateMileage(); break;
                     case "5": ViewJobs(); break;
-                    case "6": ViewRoutes(); break;
-                    case "7": FleetSummary(); break;
+                    case "6": AddJob(); break;
+                    case "7": RemoveJob(); break;
                     case "8": ViewRoutes(); break;
                     case "9": FleetSummary(); break;
                     case "0":

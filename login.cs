@@ -9,7 +9,7 @@ namespace Fleet_Manager
 {
     internal class login
     {
-        private const string ValidUsername = "admin";
+        private const string ValidUsername = "admin"; //Demo login credentials
         private const string ValidPassword = "fleet123";
 
         public bool loginPrompt()

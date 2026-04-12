@@ -50,7 +50,7 @@ namespace Fleet_Manager
             Console.WriteLine($"Total: {vehicles.Count} vehicle(s)\n");
         }
 
-        public Vehicle BuildVehicle(List<Job> jobs, List<Routes> routes)
+        public Vehicle BuildVehicle(List<Job> jobs, List<Routes> routes) //Creates a new Vehicle Object from user input
         {
             Console.WriteLine("\nCreate new vehicle");
             Console.WriteLine("\nVehicle type: 1: Bakkie  2: Van  3: Workhorse");
@@ -90,7 +90,7 @@ namespace Fleet_Manager
                 default: throw new VehicleException("Invalid vehicle type selected", id);
             }
 
-            if (jobID != 0)
+            if (jobID != 0) //Chooses a random location from the assigned route for demo purposes
             {
                 Job job = jobs.FirstOrDefault(j => j._jobID == jobID);
                 if (job != null)

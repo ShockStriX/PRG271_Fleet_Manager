@@ -11,7 +11,7 @@ namespace Fleet_Manager
         public static event EventHandler<string> OnJobAdded;
         public static event EventHandler<string> OnJobRemoved;
 
-        public void Add(Job job, List<Job> jobs)
+        public void Add(Job job, List<Job> jobs) 
         {
             if (jobs.Any(j => j._jobID == job._jobID))
                 throw new JobException($"Job with ID {job._jobID} already exists.", job._jobID);
