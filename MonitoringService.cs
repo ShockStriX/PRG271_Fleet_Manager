@@ -14,9 +14,9 @@ namespace Fleet_Manager
         private List<Vehicle> _vehicles;
         private readonly object _lock = new object(); //Protects shares list access across threads
 
-        public static event EventHandler<string> OnMaintenanceAlert; //Event triggered when a vehicle is flagged for high mileage
+        public static event EventHandler<string> OnMaintenanceAlert; //Event creation for when a vehicle is flagged for high mileage
 
-        public static event EventHandler<string> OnMonitoringCycle; //Event triggered when the monitoring cycle starts again
+        public static event EventHandler<string> OnMonitoringCycle; //Event creation for the monitoring cycle starts again
 
         public MonitoringService(List<Vehicle> vehicles)
         {
